@@ -1,19 +1,16 @@
 import Category from "../../model/category.model.js";
 
-
 const createCategoryValidator = async (req, res, next) => {
   try {
-    const { name, description } = req.body;
+    const { name, description, image } = req.body;
 
-    // Validate category name
-    if (!name || typeof name !== "string" || !name.trim()) {
+    if (typeof name !== "string" || !name.trim()) {
       return res.status(400).json({
         success: false,
         message: "Category name is required.",
       });
     }
 
-    // Validate description if provided
     if (
       description !== undefined &&
       (typeof description !== "string" || !description.trim())
@@ -24,7 +21,17 @@ const createCategoryValidator = async (req, res, next) => {
       });
     }
 
-    // Check if category already exists
+    // Validate optional image URL or path
+    if (
+      image !== undefined &&
+      (typeof image !== "string" || !image.trim())
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Image must be a non-empty string.",
+      });
+    }
+
     const existingCategory = await Category.findOne({
       name: name.trim(),
     });

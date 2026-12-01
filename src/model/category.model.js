@@ -5,20 +5,25 @@ const categorySchema = new mongoose.Schema(
     name: {
       type: String,
       required: true,
-      trim: true,
       unique: true,
+      trim: true,
     },
     description: {
       type: String,
       trim: true,
       default: "",
     },
+    image: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    imagePublicId: {
+      type: String,
+      default: "",
+    },
   },
-  {
-    timestamps: true,
-  }
+  { timestamps: true }
 );
 
-const Category = mongoose.model("Category", categorySchema);
-
-export default Category;
+export default mongoose.model("Category", categorySchema);
