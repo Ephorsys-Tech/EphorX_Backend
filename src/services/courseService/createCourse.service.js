@@ -11,6 +11,7 @@ const createCourseService = async (courseData, image, syllabus) => {
     discountPrice,
     duration,
     categoryId,
+     isActive = false,
   } = courseData;
 
   // Validate required fields before calling .trim()
@@ -60,6 +61,7 @@ const createCourseService = async (courseData, image, syllabus) => {
   Originalprice: Originalprice.trim(),
   discountPrice: discountPrice.trim(),
   duration: duration.trim(),
+  isActive: isActive === true || isActive === "true"
 });
 
   return course;
