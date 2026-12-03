@@ -1,3 +1,5 @@
+import createAmbassador from "../../services/ambassadorServices/createAmbassador.service.js";
+
 const createAmbassadorController = async (req, res, next) => {
   try {
     const ambassador = await createAmbassador(req.body);
