@@ -4,7 +4,7 @@ import updateCourseService from "../../services/courseService/updateCourse.servi
 const updateCourse = async (req, res) => {
   try {
     const { id } = req.params;
-    const { title, description, Originalprice,discountPrice,duration,type, categoryId } = req.body;
+    const { title, description, Originalprice,discountPrice,duration,type, categoryId,isActive } = req.body;
 
     const updateData = {};
 
@@ -15,6 +15,10 @@ const updateCourse = async (req, res) => {
     if (discountPrice !== undefined) updateData.discountPrice = discountPrice.trim();
     if (duration !== undefined) updateData.duration = duration.trim();
     if (categoryId !== undefined) updateData.categoryId = categoryId;
+    if (isActive !== undefined) {
+  updateData.isActive =
+    isActive === true || isActive === "true";
+}
 
     const image = req.files?.image?.[0];
     const syllabus = req.files?.syllabus?.[0];
@@ -25,6 +29,8 @@ const updateCourse = async (req, res) => {
       image,
       syllabus
     );
+
+    console.log("UPDATED COURSE RESULT:", updatedCourse);
 
     if (!updatedCourse) {
       return res.status(404).json({
@@ -38,14 +44,19 @@ const updateCourse = async (req, res) => {
       message: "Course updated successfully.",
       course: updatedCourse,
     });
-  } catch (error) {
-    console.error("Update course error:", error);
+  }  catch (error) {
+  console.error("Update course error:", error);
 
-    return res.status(500).json({
-      success: false,
-      message: "Internal server error.",
-    });
+  if (res.headersSent) {
+    console.error("Response was already sent before catch executed.");
+    return;
   }
+
+  return res.status(500).json({
+    success: false,
+    message: "Internal server error.",
+  });
+}
 };
 
 export default updateCourse;

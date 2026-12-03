@@ -14,6 +14,10 @@ import getCourseByIdValidator from "../validators/getCourseById.validator.js";
 
 import courseUpload from "../middleware/courseUpload.middleware.js";
 
+import getActiveCourses from "../controllers/courseControllers/getActiveCourses.controller.js";
+
+import updateCourseStatus from "../controllers/courseControllers/updateCourseStatus.controller.js";
+
 const router = express.Router();
 
 // router.use(authMiddleware);
@@ -25,8 +29,19 @@ router.get("/getAllCourses", getAllCourses);
 
 router.get("/get-course-id/:id",getCourseByIdValidator,getCourseById);
 
+// Website: Get only active courses
+router.get("/getActiveCourses", getActiveCourses);
+
+// Admin: Update course active/inactive status
+router.patch(
+  "/update-course-status/:id",
+  authMiddleware,
+  updateCourseStatus
+);
+
 router.patch("/update-course/:id",authMiddleware,courseUpload,updateCourseValidator,updateCourse);
 
 router.delete("/delete-course/:id",authMiddleware,deleteCourseValidator,deleteCourse);
+
 
 export default router;

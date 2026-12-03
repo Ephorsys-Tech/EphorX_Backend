@@ -58,8 +58,11 @@ const courseSchema = new mongoose.Schema(
       type: String,
       default: "",
       required: true
-    }
-
+    },
+    isActive: {
+      type: Boolean,
+      default: false,
+    },
   },
   {
     timestamps: true,

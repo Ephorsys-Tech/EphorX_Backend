@@ -11,10 +11,14 @@ const createCourse = async (req, res) => {
       Originalprice,
       discountPrice,
       duration,
+      isActive
     } = req.body;
 
     const image = req.files?.image?.[0];
     const syllabus = req.files?.syllabus?.[0];
+
+    const parsedIsActive =
+      isActive === true || isActive === "true";
 
     const course = await createCourseService(
       {
@@ -25,6 +29,7 @@ const createCourse = async (req, res) => {
         discountPrice,
         duration,
         categoryId,
+        isActive: parsedIsActive,
       },
       image,
       syllabus

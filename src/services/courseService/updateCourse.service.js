@@ -48,6 +48,11 @@ const updateCourseService = async (id, data, image, syllabus) => {
     updateData.categoryId = data.categoryId;
   }
 
+  // Update course status
+if (data.isActive !== undefined) {
+  updateData.isActive = data.isActive;
+}
+
   // Upload only the files provided in this request
   const uploadedFiles = await uploadCourseFiles(image, syllabus);
 
@@ -67,10 +72,7 @@ const updateCourseService = async (id, data, image, syllabus) => {
   const updatedCourse = await Course.findByIdAndUpdate(
     id,
     { $set: updateData },
-    {
-      new: true,
-      runValidators: true,
-    }
+    { returnDocument: "after", runValidators: true }
   );
 
   // Delete old Cloudinary files after the database update succeeds
@@ -122,6 +124,7 @@ return {
   syllabusPublicId: updatedCourse.syllabusPublicId,
   Originalprice: updatedCourse.Originalprice,
   discountPrice: updatedCourse.discountPrice,
+  isActive: updatedCourse.isActive,
   duration: updatedCourse.duration,
   createdAt: updatedCourse.createdAt,
   updatedAt: updatedCourse.updatedAt,

@@ -1,12 +1,12 @@
-
 import mongoose from "mongoose";
 import Category from "../../model/category.model.js";
 
 const updateCategoryValidator = async (req, res, next) => {
   try {
     const { id } = req.params;
-    const { name, description } = req.body;
+    const { name, description } = req.body || {};
 
+    // Validate category ID
     if (!mongoose.isValidObjectId(id)) {
       return res.status(400).json({
         success: false,
@@ -14,6 +14,7 @@ const updateCategoryValidator = async (req, res, next) => {
       });
     }
 
+    // Check category exists
     const category = await Category.findById(id);
 
     if (!category) {
@@ -23,13 +24,19 @@ const updateCategoryValidator = async (req, res, next) => {
       });
     }
 
-    if (name === undefined && description === undefined) {
+    // Allow name, description, or image updates
+    if (
+      name === undefined &&
+      description === undefined &&
+      !req.file
+    ) {
       return res.status(400).json({
         success: false,
-        message: "Provide a name or description to update.",
+        message: "Provide a name, description, or image to update.",
       });
     }
 
+    // Validate name
     if (name !== undefined) {
       if (typeof name !== "string" || !name.trim()) {
         return res.status(400).json({
@@ -51,13 +58,14 @@ const updateCategoryValidator = async (req, res, next) => {
       }
     }
 
+    // Validate description
     if (
       description !== undefined &&
-      (typeof description !== "string" || !description.trim())
+      typeof description !== "string"
     ) {
       return res.status(400).json({
         success: false,
-        message: "Description must be a non-empty string.",
+        message: "Description must be a string.",
       });
     }
 

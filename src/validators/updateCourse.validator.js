@@ -15,6 +15,7 @@ const updateCourseValidator = async (req, res, next) => {
       discountPrice,
       duration,
       categoryId,
+      isActive
     } = req.body;
 
     // Validate course ID
@@ -47,6 +48,7 @@ const updateCourseValidator = async (req, res, next) => {
       Originalprice === undefined &&
       discountPrice === undefined &&
       duration === undefined &&
+      isActive === undefined &&
       !hasImage &&
       !hasSyllabus
     ) {
@@ -85,17 +87,17 @@ const updateCourseValidator = async (req, res, next) => {
     }
 
     // Validate description
-if (description !== undefined) {
-  if (
-    typeof description !== "string" ||
-    !description.trim()
-  ) {
-    return res.status(400).json({
-      success: false,
-      message: "Description must be a non-empty string.",
-    });
-  }
-}
+    if (description !== undefined) {
+      if (
+        typeof description !== "string" ||
+        !description.trim()
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "Description must be a non-empty string.",
+        });
+      }
+    }
 
     // Validate type
     if (type !== undefined) {
@@ -170,6 +172,18 @@ if (description !== undefined) {
       }
     }
 
+    // Validate course status
+    if (
+      isActive !== undefined &&
+      typeof isActive !== "boolean" &&
+      isActive !== "true" &&
+      isActive !== "false"
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "isActive must be true or false.",
+      });
+    }
     next();
   } catch (error) {
     console.error("Update course validation error:", error);

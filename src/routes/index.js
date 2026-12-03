@@ -13,6 +13,7 @@ import JobRoutes from "../routes/job.routes.js"
 import JobApplyRoutes from "../routes/jobApply.routes.js"
 import CollegeTieUpRoutes from "../routes/collegeTieUp.routes.js"
 import CampaignRoutes from "../routes/campaign.routes.js"
+import AmbassadorRoutes from "../routes/ambassador.routes.js"
 
 const router = express.Router();
 
@@ -33,6 +34,7 @@ router.use("/job",JobRoutes);
 router.use("/job-apply",JobApplyRoutes);
 router.use("/college-tie-up",CollegeTieUpRoutes);
 router.use("/campaign",CampaignRoutes);
+router.use("/ambassador",AmbassadorRoutes)
 
 
 export default router;

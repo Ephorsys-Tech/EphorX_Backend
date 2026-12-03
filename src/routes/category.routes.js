@@ -15,16 +15,17 @@ import deleteCategory from "../controllers/categoryController/deletecategory.con
 import deleteCategoryValidator from "../validators/categoryValidator/deleteCategory.validator.js";
 import getCoursesByCategoryValidator from "../validators/categoryValidator/getCourseByCategory.validator.js";
 import getCoursesByCategory from "../controllers/courseControllers/getCourseByCategory.controller.js";
+import categoryUpload from "../middleware/categoryUpload.middleware.js";
 
 
 const router = express.Router();
 
 // router.use(authMiddleware);
 
-router.post("/create-category",authMiddleware, createCategoryValidator, createCategory);
+router.post("/create-category",authMiddleware,categoryUpload, createCategoryValidator, createCategory);
 router.get("/get-all",getAllCategories);
 router.get("/getById/:id", getCategoryByIdValidator, getCategoryById);
-router.patch("/update/:id",authMiddleware, updateCategoryValidator, updateCategory);
+router.patch("/update/:id",authMiddleware, categoryUpload , updateCategoryValidator, updateCategory);
 router.delete("/delete/:id", authMiddleware, deleteCategoryValidator, deleteCategory);
 
 router.get("/get-course/:id/courses", getCoursesByCategoryValidator, getCoursesByCategory);
