@@ -2,6 +2,7 @@
 import Course from "../../model/course.model.js";
 import cloudinary from "../../config/cloudinary.js";
 import uploadCourseFiles from "./uploadCourseFiles.service.js";
+import generateUniqueSlug from "../../utils/SlugGenerator.js";
 
 const updateCourseService = async (id, data, image, syllabus) => {
   // Find the existing course
@@ -14,10 +15,14 @@ const updateCourseService = async (id, data, image, syllabus) => {
   const updateData = {};
 
   // Update title
-  if (data.title !== undefined) {
-    updateData.title = data.title.trim();
-  }
+ if (data.title !== undefined) {
+  updateData.title = data.title.trim();
 
+  updateData.slug = await generateCourseSlug(
+    data.title.trim(),
+    id
+  );
+}
   // Update description
   if (data.description !== undefined) {
     updateData.description = data.description.trim();
