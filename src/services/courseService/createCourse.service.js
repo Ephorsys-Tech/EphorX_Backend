@@ -1,6 +1,8 @@
 
 import Course from "../../model/course.model.js";
+import generateUniqueSlug from "../../utils/SlugGenerator.js";
 import UploadCourseFiles from "./uploadCourseFiles.service.js";
+
 
 const createCourseService = async (courseData, image, syllabus) => {
   const {
@@ -48,9 +50,11 @@ const createCourseService = async (courseData, image, syllabus) => {
   }
 
   const uploadedFiles = await UploadCourseFiles(image, syllabus);
+  const slug = await generateUniqueSlug(title.trim());
 
   const course = await Course.create({
   title: title.trim(),
+  slug,
   description: description.trim(),
   type: type.trim(),
   categoryId,

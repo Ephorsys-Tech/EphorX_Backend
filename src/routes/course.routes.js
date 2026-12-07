@@ -18,6 +18,8 @@ import getActiveCourses from "../controllers/courseControllers/getActiveCourses.
 
 import updateCourseStatus from "../controllers/courseControllers/updateCourseStatus.controller.js";
 
+import getCourseBySlug from "../controllers/courseControllers/getCourseBySlug.controller.js";
+
 const router = express.Router();
 
 // router.use(authMiddleware);
@@ -31,6 +33,9 @@ router.get("/get-course-id/:id",getCourseByIdValidator,getCourseById);
 
 // Website: Get only active courses
 router.get("/getActiveCourses", getActiveCourses);
+
+// Website: Get course details using SEO-friendly slug
+router.get("/get-course/:slug", getCourseBySlug);
 
 // Admin: Update course active/inactive status
 router.patch(
