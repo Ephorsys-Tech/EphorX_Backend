@@ -33,12 +33,6 @@ const contactSchema = new mongoose.Schema(
       default: "",
       maxlength: 200,
     },
-    subject: {
-      type: String,
-      trim: true,
-      default: "",
-      maxlength: 200,
-    },
     message: {
       type: String,
       required: true,
