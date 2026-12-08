@@ -2,6 +2,7 @@
 import { createContactService } from "../../services/contactService/createContact.service.js";
 import sendEmail from "../../utils/sendEmail.js";
 import contactTemplate from "../../templates/contact.template.js";
+import path from "path";
 
 export const createContact = async (req, res, next) => {
   try {
@@ -26,12 +27,24 @@ export const createContact = async (req, res, next) => {
       message: contact.message,
     });
 
+    // Single EphorX logo attachment
+    const attachments = [
+      {
+        filename: "Logo.png",
+        path: path.join(process.cwd(), "src", "assets", "Logo.png"),
+        cid: "ephorx-logo",
+        contentDisposition: "inline",
+        contentType: "image/png",
+      }
+    ];
+
     // Send email to the user
     try {
       const emailResponse = await sendEmail({
         to: contact.email,
         subject: "Thank You for Contacting EphorX",
         html: emailHtml,
+        attachments,
       });
 
       console.log(
@@ -39,7 +52,10 @@ export const createContact = async (req, res, next) => {
         emailResponse.messageId
       );
     } catch (emailError) {
-      console.error("Contact acknowledgement email failed:", emailError);
+      console.error(
+        "Contact acknowledgement email failed:",
+        emailError
+      );
     }
 
     return res.status(201).json({

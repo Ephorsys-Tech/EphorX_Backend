@@ -1,7 +1,7 @@
-
 import createAmbassador from "../../services/ambassadorServices/createAmbassador.service.js";
 import sendEmail from "../../utils/sendEmail.js";
 import ambassadorTemplate from "../../templates/ambassador.template.js";
+import path from "path";
 
 const createAmbassadorController = async (req, res, next) => {
   try {
@@ -17,12 +17,24 @@ const createAmbassadorController = async (req, res, next) => {
       phone: ambassador.phone,
     });
 
+    // Inline logo attachment
+    const attachments = [
+      {
+        filename: "Logo.png",
+        path: path.join(process.cwd(), "src", "assets", "Logo.png"),
+        cid: "ephorx-logo",
+        contentDisposition: "inline",
+        contentType: "image/png",
+      },
+    ];
+
     // Send acknowledgement email
     try {
       const emailResponse = await sendEmail({
         to: ambassador.email,
         subject: "EphorX College Ambassador Application Received",
         html: emailHtml,
+        attachments,
       });
 
       console.log(

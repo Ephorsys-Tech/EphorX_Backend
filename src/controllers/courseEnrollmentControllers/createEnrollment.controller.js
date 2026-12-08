@@ -3,10 +3,9 @@ import { createEnrollmentService } from "../../services/courseEnrollServices/cre
 import Course from "../../model/course.model.js";
 import sendEmail from "../../utils/sendEmail.js";
 import courseEnrollmentTemplate from "../../templates/courseEnrollment.template.js";
+import path from "path";
 
 export const createEnrollmentController = async (req, res, next) => {
-  const requestId = `${Date.now()}-${Math.random()}`;
-
   try {
     const course = await Course.findById(req.body.courseId);
 
@@ -16,6 +15,8 @@ export const createEnrollmentController = async (req, res, next) => {
         message: "Course not found",
       });
     }
+
+    console.log("EMAIL RECEIVED FROM FRONTEND:", req.body.email);
 
     const result = await createEnrollmentService(req.body);
     const { alreadyEnrolled, enrollment } = result;
@@ -29,28 +30,43 @@ export const createEnrollmentController = async (req, res, next) => {
       });
     }
 
+    // Generate enrollment confirmation email
     const emailHtml = courseEnrollmentTemplate({
       fullName: enrollment.fullName,
+      email: enrollment.email,
+      phoneNumber: enrollment.phoneNumber,
+      whatsappNumber: enrollment.whatsappNumber,
+      profession: enrollment.profession,
       courseName: course.title,
       syllabusUrl: course.syllabusUrl,
     });
 
-    const attachments = course.syllabusUrl
-      ? [{
-        filename: `${course.title}-Syllabus.pdf`,
-        path: course.syllabusUrl,
-        contentType: "application/pdf",
-      }]
-      : [];
+    // Single inline logo attachment
+    const attachments = [
+      {
+        filename: "Logo.png",
+        path: path.join(
+          process.cwd(),
+          "src",
+          "assets",
+          "Logo.png"
+        ),
+        cid: "ephorx-logo",
+        contentDisposition: "inline",
+        contentType: "image/png",
+      },
+    ];
 
+    // Send confirmation email
     try {
-      const emailResponse = await sendEmail({
+      await sendEmail({
         to: enrollment.email,
         subject: "Course Enrollment Confirmation - EphorX",
         html: emailHtml,
         attachments,
       });
 
+      console.log("ENROLLMENT EMAIL SENT:", enrollment.email);
 
     } catch (emailError) {
       console.error("EMAIL FAILED:", emailError);
@@ -63,6 +79,7 @@ export const createEnrollmentController = async (req, res, next) => {
     });
 
   } catch (error) {
+    console.error("ENROLLMENT ERROR:", error);
     next(error);
   }
 };

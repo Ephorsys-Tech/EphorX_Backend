@@ -3,10 +3,12 @@ import { createEnrollmentService } from "../../services/webinarEnrollServices/cr
 import Webinar from "../../model/webinar.model.js";
 import sendEmail from "../../utils/sendEmail.js";
 import webinarEnrollmentTemplate from "../../templates/webinarEnrollment.template.js";
+import path from "path";
 
 export const createEnrollmentController = async (req, res, next) => {
   try {
     console.log("WEBINAR ENROLLMENT CONTROLLER CALLED");
+
     const result = await createEnrollmentService(req.body);
 
     const { alreadyEnrolled, enrollment } = result;
@@ -30,6 +32,17 @@ export const createEnrollmentController = async (req, res, next) => {
       webinar,
     });
 
+    // Inline EphorX logo attachment
+    const attachments = [
+      {
+        filename: "Logo.png",
+        path: path.join(process.cwd(), "src", "assets", "Logo.png"),
+        cid: "ephorx-logo",
+        contentDisposition: "inline",
+        contentType: "image/png",
+      },
+    ];
+
     console.log("ABOUT TO SEND WEBINAR EMAIL TO:", enrollment.email);
 
     // Send acknowledgement email
@@ -39,6 +52,7 @@ export const createEnrollmentController = async (req, res, next) => {
         to: enrollment.email,
         subject: "Webinar Registration Confirmation - EphorX",
         html: emailHtml,
+        attachments,
       });
 
       console.log(
